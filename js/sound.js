@@ -335,14 +335,16 @@ const Sound = (() => {
 
   // ---------- ハンターの声（ブラウザの音声合成） ----------
   const synth = window.speechSynthesis;
-  let jaVoice = null;
-  const EN = typeof I18N !== 'undefined' && I18N.lang === 'en';
+  let voice = null;
+  const BCP = (typeof I18N !== 'undefined' && I18N.info.bcp) || 'ja-JP';
+  const BASE = BCP.split('-')[0];
   function pickVoice() {
     if (!synth) return;
-    const voices = synth.getVoices().filter((v) => (EN ? /^en/i : /^ja/i).test(v.lang));
-    // 男性っぽい声があれば優先
-    const male = EN ? /david|daniel|alex|fred|george|guy|male/i : /otoya|ichiro|keita|male|男性/i;
-    jaVoice = voices.find((v) => male.test(v.name)) || voices[0] || null;
+    const voices = synth.getVoices().filter((v) => v.lang.replace('_', '-').toLowerCase().split('-')[0] === BASE);
+    // 同じ地域の声 → 男性っぽい声 → 最初の声 の順にえらぶ
+    const male = /otoya|ichiro|keita|david|daniel|alex|fred|george|guy|male|男性/i;
+    voice = voices.find((v) => v.lang.replace('_', '-').toLowerCase() === BCP.toLowerCase() && male.test(v.name))
+      || voices.find((v) => male.test(v.name)) || voices[0] || null;
   }
   if (synth) {
     pickVoice();
@@ -353,9 +355,9 @@ const Sound = (() => {
     if (!settings.voice || !synth) return;
     synth.cancel();
     const u = new SpeechSynthesisUtterance(text.replace(/[「」…]/g, ''));
-    u.lang = EN ? 'en-US' : 'ja-JP';
-    if (jaVoice) u.voice = jaVoice;
-    u.rate = EN ? 1.05 : 1.2;
+    u.lang = BCP;
+    if (voice) u.voice = voice;
+    u.rate = BASE === 'ja' ? 1.2 : 1.05;
     u.pitch = 0.6;
     u.volume = 1;
     synth.speak(u);

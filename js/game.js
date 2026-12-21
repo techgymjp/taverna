@@ -776,7 +776,7 @@
       <div class="sp-body">
         <p class="sp-name"><span class="kind">${k.badge} ${k.label}</span><b>${s.name}</b><span class="lv" data-level="${s.level}">${LEVELS[s.level].stars}</span></p>
         <p class="point">${s.point}</p>
-        ${like ? `<p class="like">${T(s.kind === 'good' ? 'likeGood' : 'likeBad')}${I18N.lang === 'en' ? ': ' : '：'}<b>${escapeHtml(like)}</b></p>` : ''}
+        ${like ? `<p class="like">${T(s.kind === 'good' ? 'likeGood' : 'likeBad')}${T('colon')}<b>${escapeHtml(like)}</b></p>` : ''}
       </div>
     </article>`;
   }
@@ -896,9 +896,24 @@
   });
 
   // ---------- 言語の切り替え ----------
-  $('tg-lang').addEventListener('click', () => {
+  const langBtn = $('tg-lang');
+  const picker = $('lang-picker');
+  langBtn.textContent = `🌐 ${I18N.lang.slice(0, 2).toUpperCase()}`;
+  langBtn.setAttribute('aria-label', I18N.info.name);
+  $('lang-list').innerHTML = I18N.LANGS.map((l) =>
+    `<button type="button" class="btn" data-lang="${l.code}" lang="${l.code}" dir="${l.dir || 'ltr'}"${l.code === I18N.lang ? ' aria-current="true"' : ''}>${l.name}</button>`).join('');
+  langBtn.addEventListener('click', () => {
     Sound.play('tap');
-    I18N.setLang(I18N.lang === 'en' ? 'ja' : 'en');
+    picker.hidden = false;
+  });
+  $('btn-lang-close').addEventListener('click', () => { picker.hidden = true; });
+  picker.addEventListener('click', (e) => {
+    if (e.target === picker) { picker.hidden = true; return; }
+    const b = e.target.closest('[data-lang]');
+    if (!b) return;
+    Sound.play('tap');
+    if (b.dataset.lang === I18N.lang) picker.hidden = true;
+    else I18N.setLang(b.dataset.lang);
   });
 
   I18N.apply();

@@ -25,6 +25,8 @@ body {
   font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
   font-weight: 500;
   color: var(--ink);
+  /* 長い単語（ドイツ語など）も箱の中で折り返す */
+  overflow-wrap: break-word;
   background:
     radial-gradient(circle at 20% 10%, #fff7c2 0 14%, transparent 15%),
     repeating-linear-gradient(135deg, #a8e07a 0 22px, #b6e78a 22px 44px);
@@ -184,7 +186,8 @@ body {
 @keyframes hop { 40% { translate: 0 -10px; } 60% { translate: 0 0; } }
 /* 英語のロゴは単語ごとのタイル */
 .logo.words { font-size: clamp(1.9rem, 9vw, 3.4rem); }
-.logo.words span { width: auto; padding: 0 .3em; }
+.logo.words { flex-wrap: wrap; row-gap: 8px; }
+.logo.words span { width: auto; padding: 0 .3em; white-space: nowrap; }
 .toggle.lang { background: var(--paper); }
 html[lang="en"] .float.ng { font-size: .8rem; }
 @media (max-width: 520px) { .logo { gap: 5px; font-size: clamp(2rem, 11vw, 3rem); } .logo span { border-radius: 14px; } }
@@ -235,6 +238,9 @@ html[lang="en"] .float.ng { font-size: .8rem; }
 .bubble::before { left: -20px; border-width: 12px 20px 12px 0; border-color: transparent var(--ink) transparent transparent; }
 .bubble::after { left: -13px; border-width: 8px 14px 8px 0; border-color: transparent var(--paper) transparent transparent; }
 .bubble strong { color: var(--pink); }
+/* 右から左の言語（アラビア語）では、ふきだしのしっぽを右側（ハンターの側）に */
+[dir="rtl"] .bubble::before { left: auto; right: -20px; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent var(--ink); }
+[dir="rtl"] .bubble::after { left: auto; right: -13px; border-width: 8px 0 8px 14px; border-color: transparent transparent transparent var(--paper); }
 
 .title-vs {
   display: grid;
@@ -810,7 +816,11 @@ html[lang="en"] .float.ng { font-size: .8rem; }
   padding: 6px 22px;
   font-size: clamp(1.8rem, 9vw, 3rem);
   font-weight: 900;
-  white-space: nowrap;
+  /* 長い言語では 2 行にして、畑からはみ出さない */
+  width: max-content;
+  max-width: 88%;
+  text-align: center;
+  line-height: 1.15;
   color: #fff;
   text-shadow: 3px 3px 0 var(--ink);
   border: 5px solid var(--ink);
@@ -877,7 +887,7 @@ html[lang="en"] .float.ng { font-size: .8rem; }
 
 /* ---------- 図鑑・おさらい ---------- */
 .kinds { margin: 10px auto 18px; }
-.sp { display: grid; grid-template-columns: 220px 1fr; gap: 16px; align-items: start; padding: 12px 14px; }
+.sp { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; align-items: start; padding: 12px 14px; }
 .sp-art { margin: 0; background: #f0e0bf; border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; }
 .sp-art svg { display: block; width: 100%; height: auto; }
 .sp-name { margin: 0 0 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -916,8 +926,8 @@ html[lang="en"] .float.ng { font-size: .8rem; }
   .zukan-title { font-size: 1.4rem; }
   .plot { border-radius: 10px; border-width: 2px; }
   .chef.small { width: 60px; height: 60px; }
-  .sp { grid-template-columns: 42% 1fr; gap: 10px; padding: 10px; }
-  #zukan { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sp { grid-template-columns: 42% minmax(0, 1fr); gap: 10px; padding: 10px; }
+  #zukan { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   #zukan .sp { padding: 7px 7px 10px; border-width: 3px; box-shadow: 3px 3px 0 var(--ink); }
   #zukan .sp-name { gap: 4px; }
   #zukan .sp-name b { font-size: 1rem; width: 100%; order: -1; }
@@ -958,6 +968,11 @@ html[lang="en"] .float.ng { font-size: .8rem; }
 }
 .overlay-box h2 { margin: 0; font-size: 1.6rem; font-weight: 900; }
 .overlay-box .btn { width: 100%; }
+/* 言語をえらぶ */
+.lang-box { width: min(100%, 420px); max-height: calc(100vh - 32px); overflow-y: auto; }
+.lang-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.lang-list .btn { width: 100%; padding: 8px 6px; font-size: .95rem; }
+.lang-list .btn[aria-current="true"] { background: var(--yellow); }
 .continue-note { margin: 0; line-height: 1.7; font-weight: 800; }
 .continue-note strong { color: var(--pink); }
 
@@ -982,3 +997,6 @@ body.ad-banner { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
 }
 .store-link a:hover { transform: translate(-1px, -2px); }
 .store-link small { display: block; margin-top: 6px; font-size: .68rem; font-weight: 800; color: var(--muted); }
+
+/* 名前や見分けポイントの長い単語は、言語のルールでハイフンを入れて折り返す */
+.sp-name b, .sp p, figcaption { min-width: 0; hyphens: auto; overflow-wrap: anywhere; }

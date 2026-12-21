@@ -248,7 +248,7 @@ weed('hirugao', 'ヒルガオ', 2,
   'アサガオに似た<strong>うすいピンクの花</strong>が昼間に咲くつる草。<strong>葉は矢じりの形</strong>です。');
 weed('hotokenoza', 'ホトケノザ', 1,
   { habit: 'stem', stems: 3, height: 34, nodes: 3, leaf: lf('round', 7, 6, '#5f9f45', { edge: 'crenate', teeth: 7 }), flower: { type: 'ball', color: '#d04a9a', n: 8, size: 1.1 } },
-  '<strong>仏さまの台座のような丸い葉</strong>と赤紫の花。春の七草の「ほとけのざ」は<strong>別の植物（コオニタビラコ）</strong>で、こちらは食べません。');
+  '<strong>茎をぐるりと囲む丸い葉が段々に</strong>つき、赤紫の花。春の七草の「ほとけのざ」は<strong>別の植物（コオニタビラコ）</strong>で、こちらは食べません。');
 weed('ooinunofuguri', 'オオイヌノフグリ', 1,
   { habit: 'stem', stems: 4, height: 24, nodes: 3, arrange: 'alt', leaf: lf('round', 5, 4, '#6aa84a', { edge: 'coarse', teeth: 5 }), flower: { type: 'star', color: '#4a7ad8', center: '#ffffff', n: 4, size: 0.8 } },
   '早春の道ばたに咲く<strong>小さな青い花</strong>（花びら4枚）。地面をはうように広がります。');
@@ -330,7 +330,7 @@ poisonPlant('kuwazuimo', 'クワズイモ', 2,
   '名前の通り「食わず芋」。サトイモに似ていますが、<strong>葉につやがあり</strong>、<strong>地上に太い茎が立ち上がる</strong>。食べると口の中が激しく痛みます。', 'サトイモ');
 poisonPlant('shikimi', 'シキミ', 2,
   { habit: 'shrub', stems: 2, nodes: 4, arrange: 'alt', stemColor: '#6a6a4a', leaf: lf('lance', 12, 4, '#3f7a45', { gloss: true }), fruit: { type: 'star', color: '#a07a4a' } },
-  'お墓やお寺に植えられる木。<strong>実が中華料理の八角（スターアニス）にそっくり</strong>で、間違えて使った中毒例があります。植物で唯一「劇物」に指定された猛毒。', '八角（スターアニス）');
+  '庭や林に生える常緑の木。<strong>実が中華料理の八角（スターアニス）にそっくり</strong>で、間違えて使った中毒例があります。植物で唯一「劇物」に指定された猛毒。', '八角（スターアニス）');
 poisonPlant('takenigusa', 'タケニグサ', 1,
   { habit: 'stem', stems: 1, height: 70, nodes: 3, arrange: 'alt', stemColor: '#9ab0a0', leaf: lf('round', 22, 14, '#8aa890', { edge: 'deep', teeth: 6, under: '#e8ece8' }), flower: { type: 'spike', color: '#f2ead6', h: 20, n: 7 } },
   '空き地に生える大きな草。<strong>菊のように切れ込んだ白っぽい葉</strong>。茎を切ると<strong>オレンジ色の汁</strong>が出ます。全草が有毒。');
@@ -466,7 +466,7 @@ eat('murasakishimeji', 'ムラサキシメジ', 2,
   '全体が<strong>きれいな紫色</strong>のきのこ。落ち葉の上に生えます。<strong>生では中毒</strong>するので必ず加熱を。');
 eat('shakashimeji', 'シャカシメジ', 3,
   { count: 9, tuft: true, shape: 'convex', cap: '#9a8a7a', capW: 12, capH: 5, stemH: 18, stemW: 3, stemColor: '#f0ece2', gills: '#f2eee6' },
-  'お釈迦さまの頭のように、<strong>小さなかさがぎっしり集まって</strong>大きな株になります。「センボンシメジ」とも。');
+  '<strong>小さなかさがぎっしり集まって</strong>大きな株になります。「センボンシメジ」とも。');
 eat('ooichoutake', 'オオイチョウタケ', 3,
   { count: 1, shape: 'convex', cap: '#f2ece0', capW: 40, capH: 15, stemH: 30, stemW: 10, gills: '#f6f2e8', stemColor: '#f2ece0' },
   '竹やぶや杉林に<strong>輪になって生える大型の白いきのこ</strong>。かさは直径20cmにもなります。');
@@ -530,7 +530,7 @@ dokuKinoko('tamagotengu', 'タマゴテングタケ', 2,
   '<strong>オリーブ色のかさ</strong>、白いひだ、つば、<strong>袋状のつぼ</strong>。<strong>世界のきのこ中毒死の大半</strong>を占める猛毒。1本で命を落とすことも。');
 dokuKinoko('dokutsurutake', 'ドクツルタケ', 1,
   { count: 1, shape: 'convex', cap: '#fbfaf6', capW: 28, capH: 14, stemH: 40, stemW: 5, ring: '#ffffff', volva: 'sack', gills: '#ffffff', stemColor: '#ffffff', stemPattern: 'scaly', stemPatternColor: '#e0dcd0' },
-  '「死の天使」と呼ばれる<strong>真っ白な猛毒きのこ</strong>。<strong>ひだも白く、柄につば、根元に袋状のつぼ</strong>。マッシュルームはひだがピンク〜茶色でつぼがありません。', ['mushroom']);
+  '<strong>真っ白な猛毒きのこ</strong>で、ひと口でも命にかかわります。<strong>ひだも白く、柄につば、根元に袋状のつぼ</strong>。マッシュルームはひだがピンク〜茶色でつぼがありません。', ['mushroom']);
 dokuKinoko('shirotamagotengu', 'シロタマゴテングタケ', 3,
   { count: 2, shape: 'convex', cap: '#fbfaf6', capW: 22, capH: 10, stemH: 32, stemW: 4, ring: '#ffffff', volva: 'sack', gills: '#ffffff', stemColor: '#ffffff' },
   'ドクツルタケより小型の<strong>白い猛毒きのこ</strong>。同じく<strong>つばと袋状のつぼ</strong>があり、肝臓や腎臓をこわします。', ['mushroom']);
@@ -662,7 +662,10 @@ const SPECIES_BY_ID = Object.fromEntries(SPECIES.map((s) => [s.id, s]));
 function likeNames(s) {
   if (!s.like) return '';
   if (typeof s.like === 'string') return s.like;
-  return s.like.map((id) => SPECIES_BY_ID[id]?.name).filter(Boolean).join('・');
+  return s.like.map((id) => SPECIES_BY_ID[id]?.name).filter(Boolean).join(typeof I18N !== 'undefined' ? I18N.t('listSep') : '・');
 }
 
 if (typeof module !== 'undefined') module.exports = { STAGES, KINDS, LEVELS, SPECIES, SPECIES_BY_ID, likeNames };
+
+// 日本語以外のときは、名前と説明をその言語（js/lang/<言語>.js）に置きかえる
+if (typeof I18N !== 'undefined') I18N.localizeData(STAGES, KINDS, LEVELS, SPECIES);

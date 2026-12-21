@@ -16,20 +16,29 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=26">
+  <link rel="stylesheet" href="css/style.css?v=27">
 </head>
 <body>
   <div class="leaves" aria-hidden="true">
     <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
   </div>
 
-  <p class="version" data-i18n-title="versionTitle" title="このバージョンが表示されていれば最新です">ver.26</p>
+  <p class="version" data-i18n-title="versionTitle" title="このバージョンが表示されていれば最新です">ver.27</p>
 
   <div class="sound-toggles">
-    <button type="button" class="toggle lang" id="tg-lang" data-i18n="langBtn">🌐 English</button>
+    <button type="button" class="toggle lang" id="tg-lang" aria-haspopup="dialog">🌐 JA</button>
     <button type="button" class="toggle" id="tg-bgm" aria-pressed="true" data-i18n="bgm">♪ BGM</button>
     <button type="button" class="toggle" id="tg-se" aria-pressed="true" data-i18n="se">🔔 効果音</button>
     <button type="button" class="toggle" id="tg-voice" aria-pressed="true" data-i18n="voice">🗣 声</button>
+  </div>
+
+  <!-- 言語をえらぶ -->
+  <div class="overlay" id="lang-picker" hidden>
+    <div class="overlay-box lang-box" role="dialog" aria-labelledby="lang-title">
+      <h2 id="lang-title" data-i18n="langTitle">🌐 言語を選ぶ</h2>
+      <div class="lang-list" id="lang-list"></div>
+      <button type="button" class="btn small" id="btn-lang-close">✕</button>
+    </div>
   </div>
 
   <main id="app">
@@ -101,7 +110,7 @@
       <!-- コンティニュー（アプリ版のみ：リワード広告を見るとライフ+1） -->
       <div class="overlay" id="continue" hidden>
         <div class="overlay-box">
-          <h2>CONTINUE?</h2>
+          <h2 dir="ltr">CONTINUE?</h2>
           <p class="continue-note" id="continue-note"></p>
           <button type="button" class="btn primary big" id="btn-continue-watch" data-i18n="continueWatch">📺 広告を見て続ける</button>
           <button type="button" class="btn" id="btn-continue-skip"></button>
@@ -170,15 +179,14 @@
 
   <div class="confetti" id="confetti" aria-hidden="true"></div>
 
-  <script src="js/i18n.js?v=26"></script>
-  <script src="js/data.js?v=26"></script>
-  <script src="js/data-en.js?v=26"></script>
-  <script src="js/art.js?v=26"></script>
-  <script src="js/sound.js?v=26"></script>
-  <script src="js/build-info.js?v=26"></script>
-  <script src="js/ads-config.js?v=26"></script>
-  <script src="js/ads.js?v=26"></script>
-  <script src="js/ranking.js?v=26"></script>
-  <script src="js/game.js?v=26"></script>
+  <script src="js/i18n.js?v=27"></script>
+  <script src="js/data.js?v=27"></script>
+  <script src="js/art.js?v=27"></script>
+  <script src="js/sound.js?v=27"></script>
+  <script src="js/build-info.js?v=27"></script>
+  <script src="js/ads-config.js?v=27"></script>
+  <script src="js/ads.js?v=27"></script>
+  <script src="js/ranking.js?v=27"></script>
+  <script src="js/game.js?v=27"></script>
 </body>
 </html>
