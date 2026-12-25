@@ -667,9 +667,11 @@
   }
 
   // ---------- SNS シェア ----------
-  // シェアするリンク先（ゲームの紹介記事）
-  const SHARE_URL = 'https://techgym.jp/column/claude-code-game-taverna/';
-  const HASHTAG = T('hashtag');
+  // シェアするリンク先（Web 版のゲーム：GitHub Pages）
+  const SHARE_URL = 'https://techgymjp.github.io/taverna/';
+  // ハッシュタグ：ゲーム名（言語ごと）と #techgym。同じものは二重に付けない
+  const HASHTAGS = [...new Set([T('hashtag'), 'techgym'])];
+  const TAGS = HASHTAGS.map((h) => `#${h}`).join(' ');
   let shareText = '';
 
   function setupShare(rank, win) {
@@ -679,8 +681,8 @@
     const extra = (win ? T('shareWin') : '') + (state.continues ? T('shareContinued', { n: state.continues }) : '');
     shareText = T('shareText', { s: st.label, score: state.score, n: state.harvested, win: extra, t: rank.title });
     const enc = encodeURIComponent;
-    $('share-x').href = `https://twitter.com/intent/tweet?text=${enc(shareText)}&url=${enc(SHARE_URL)}&hashtags=${enc(HASHTAG)}`;
-    $('share-line').href = `https://line.me/R/msg/text/?${enc(`${shareText}\n${SHARE_URL}`)}`;
+    $('share-x').href = `https://twitter.com/intent/tweet?text=${enc(shareText)}&url=${enc(SHARE_URL)}&hashtags=${enc(HASHTAGS.join(','))}`;
+    $('share-line').href = `https://line.me/R/msg/text/?${enc(`${shareText}\n${TAGS}\n${SHARE_URL}`)}`;
     $('share-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${enc(SHARE_URL)}`;
     $('share-native').hidden = !(navigator.share || plugin('Share'));
     $('share-toast').textContent = '';
@@ -694,7 +696,7 @@
   }
 
   async function copyShare() {
-    const text = `${shareText}\n${SHARE_URL} #${HASHTAG}`;
+    const text = `${shareText}\n${TAGS}\n${SHARE_URL}`;
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -713,11 +715,11 @@
     // アプリでは Android の共有メニューを出す
     const share = plugin('Share');
     if (share) {
-      try { await share.share({ title: T('pageTitle'), text: `${shareText}\n#${HASHTAG}`, url: SHARE_URL, dialogTitle: T('shareDialog') }); } catch { /* キャンセル */ }
+      try { await share.share({ title: T('pageTitle'), text: `${shareText}\n${TAGS}`, url: SHARE_URL, dialogTitle: T('shareDialog') }); } catch { /* キャンセル */ }
       return;
     }
     try {
-      await navigator.share({ title: T('pageTitle'), text: `${shareText}\n#${HASHTAG}`, url: SHARE_URL });
+      await navigator.share({ title: T('pageTitle'), text: `${shareText}\n${TAGS}`, url: SHARE_URL });
     } catch { /* キャンセルされたときは何もしない */ }
   }
 
